@@ -1,0 +1,56 @@
+{
+ "source": "demo",
+ "test_from": "2026-08-08",
+ "test_to": "2026-12-17",
+ "test_windows": 4807,
+ "test_players": 40,
+ "injury_weeks": 477,
+ "train_windows": 11194,
+ "models": [
+  {
+   "model": "Rule of thumb (ACWR, monotony, wellness)",
+   "auroc": 0.7156743697377276,
+   "auroc_ci": [
+    0.636385064708682,
+    0.7826693106117456
+   ],
+   "average_precision": 0.2508404498664275,
+   "caught_top10": 0.29559748427672955,
+   "brier": NaN
+  },
+  {
+   "model": "Base rate (no information)",
+   "auroc": 0.5,
+   "auroc_ci": [
+    0.5,
+    0.5
+   ],
+   "average_precision": 0.08458619832393006,
+   "caught_top10": 0.1,
+   "brier": 0.08938400614224772
+  },
+  {
+   "model": "Logistic regression",
+   "auroc": 0.8296071966340823,
+   "auroc_ci": [
+    0.783392042284538,
+    0.8718015035450454
+   ],
+   "average_precision": 0.3872286884400884,
+   "caught_top10": 0.3857442348008386,
+   "brier": 0.1809318952307924
+  },
+  {
+   "model": "Time series transformer",
+   "auroc": 0.8293936797052401,
+   "auroc_ci": [
+    0.7830100085666153,
+    0.8783545107784743
+   ],
+   "average_precision": 0.3745066983742571,
+   "caught_top10": 0.4381551362683438,
+   "brier": 0.17703220419803375
+  }
+ ],
+ "base_rate": 0.09923028916163927
+}

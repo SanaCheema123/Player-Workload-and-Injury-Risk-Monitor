@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player workload monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Player workload monitor</h1>
+    <p>Training load, recovery and rest days for every player</p>
+  </div>
+  <label class="source">Players from
+    <select id="source">
+      <option value="demo">Demo club (simulated)</option>
+      <option value="soccermon">SoccerMon (real, football)</option>
+      <option value="club">Your club</option>
+    </select>
+  </label>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="squad" aria-selected="true">Squad</button>
+  <button role="tab" data-tab="log">Log a day</button>
+  <button role="tab" data-tab="import">Import data</button>
+  <button role="tab" data-tab="results">How good is it</button>
+  <button role="tab" data-tab="about">About</button>
+</nav>
+<p class="safety" id="safety"></p>
+<main>
+  <section id="tab-squad" class="tab">
+    <div class="squad">
+      <aside class="list">
+        <div class="list-head"><span id="asof"></span><input id="filter" type="search" placeholder="Find a player" aria-label="Find a player"></div>
+        <div id="players"></div>
+      </aside>
+      <article class="detail" id="detail"><p class="empty">Choose a player to see the week ahead.</p></article>
+    </div>
+  </section>
+
+  <section id="tab-log" class="tab" hidden>
+    <h2>Log a day</h2>
+    <p class="lead">Saved to Your club. One entry per player per day; saving the same day again replaces it. Leave a box empty if it was not measured.</p>
+    <form id="logform" class="grid-form">
+      <label>Player<input name="player" required list="clubplayers" autocomplete="off"></label>
+      <datalist id="clubplayers"></datalist>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Training minutes<input name="minutes" type="number" min="0" max="600" step="1"></label>
+      <label>Session effort, 0 to 10<input name="rpe" type="number" min="0" max="10" step="0.5"></label>
+      <label>Serves<input name="serves" type="number" min="0" max="2000" step="1"></label>
+      <label>Resting heart rate<input name="resting_hr" type="number" min="25" max="140" step="1"></label>
+      <label>Sleep hours<input name="sleep_hours" type="number" min="0" max="16" step="0.25"></label>
+      <fieldset class="scales">
+        <legend>How do you feel today? 1 is worst, 5 is best</legend>
+        <label>Energy (low fatigue)<input name="fatigue" type="number" min="1" max="5"></label>
+        <label>Muscles (low soreness)<input name="soreness" type="number" min="1" max="5"></label>
+        <label>Sleep quality<input name="sleep_quality" type="number" min="1" max="5"></label>
+        <label>Calm (low stress)<input name="stress" type="number" min="1" max="5"></label>
+        <label>Mood<input name="mood" type="number" min="1" max="5"></label>
+        <label>Readiness, 0 to 10<input name="readiness" type="number" min="0" max="10"></label>
+      </fieldset>
+      <label class="check"><input name="injury" type="checkbox" value="1"> An injury happened today</label>
+      <div class="actions"><button type="submit" class="primary">Save day</button><span id="logmsg" role="status"></span></div>
+    </form>
+  </section>
+
+  <section id="tab-import" class="tab" hidden>
+    <h2>Import data</h2>
+    <p class="lead">Export from a watch app, phone app or spreadsheet as CSV. Required columns: player and date. Everything else is optional: minutes, rpe, serves, resting_hr, sleep_hours, fatigue, soreness, sleep_quality, stress, mood (1 to 5, higher is better), readiness (0 to 10), injury (0 or 1).</p>
+    <p><a href="/api/template.csv" class="button">Download a template</a></p>
+    <div class="import-box">
+      <input type="file" id="csvfile" accept=".csv,text/csv" aria-label="CSV file">
+      <label class="check"><input type="checkbox" id="replace"> Replace all of Your club data (otherwise rows are added and same days are updated)</label>
+      <button id="importbtn" class="primary">Import file</button>
+      <span id="importmsg" role="status"></span>
+    </div>
+    <h3>Players in Your club</h3>
+    <div id="clublist"></div>
+  </section>
+
+  <section id="tab-results" class="tab" hidden>
+    <h2>How good is it</h2>
+    <p class="lead">Each model was trained on the earlier days and tested on the latest days, which it never saw. AUROC is the chance that a week before an injury gets a higher score than a normal week: 0.5 is guessing, 1.0 is perfect. The bars show a 95% range that resamples whole players.</p>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-about" class="tab" hidden>
+    <h2>About</h2>
+    <div class="prose">
+      <p>Every day each player logs minutes, effort (RPE), serves, resting heart rate, sleep and five quick wellness answers. From these the monitor works out the usual training numbers sports scientists use: daily load (minutes times effort), the 7 day and 28 day averages, their ratio (ACWR), monotony and strain.</p>
+      <p>A small time series transformer reads the last 28 days and gives a score for how unusual and risky the coming week looks, compared with the history it learned from. The score is turned into three levels: train as planned, ease off, or rest and recover. Each level comes with a suggested week that caps minutes and serves, plus the plain reasons behind it.</p>
+      <p>The monitor is a coaching aid. It does not diagnose injuries or illness and cannot see pain. Players, parents and coaches should always listen to the body: pain that does not settle, swelling, chest pain, dizziness, fainting or illness need a doctor or physiotherapist, whatever the dashboard says.</p>
+      <p>Data: the demo club is simulated, so its results show the method works, not how it performs on real people. SoccerMon (Midoglu and colleagues, Simula, CC BY 4.0) holds real daily reports from two elite women's football teams and is the fair test on real data.</p>
+    </div>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

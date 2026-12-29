@@ -1,0 +1,56 @@
+{
+ "source": "soccermon",
+ "test_from": "2021-07-03",
+ "test_to": "2021-12-24",
+ "test_windows": 8715,
+ "test_players": 50,
+ "injury_weeks": 35,
+ "train_windows": 20072,
+ "models": [
+  {
+   "model": "Rule of thumb (ACWR, monotony, wellness)",
+   "auroc": 0.5657718894009217,
+   "auroc_ci": [
+    0.3753183640606001,
+    0.8273293021570389
+   ],
+   "average_precision": 0.004907844018994403,
+   "caught_top10": 0.02857142857142857,
+   "brier": NaN
+  },
+  {
+   "model": "Base rate (no information)",
+   "auroc": 0.5,
+   "auroc_ci": [
+    0.5,
+    0.5
+   ],
+   "average_precision": 0.009204204598261882,
+   "caught_top10": 0.1,
+   "brier": 0.004024454342089805
+  },
+  {
+   "model": "Logistic regression",
+   "auroc": 0.7575789993416722,
+   "auroc_ci": [
+    0.21511489828676256,
+    0.9604217920008715
+   ],
+   "average_precision": 0.019076576816157157,
+   "caught_top10": 0.5142857142857142,
+   "brier": 0.04088655511184526
+  },
+  {
+   "model": "Time series transformer",
+   "auroc": 0.7325213956550362,
+   "auroc_ci": [
+    0.37962402016550045,
+    0.9851678168880492
+   ],
+   "average_precision": 0.023633241368616668,
+   "caught_top10": 0.6,
+   "brier": 0.016838622327298363
+  }
+ ],
+ "base_rate": 0.004016064257028112
+}
