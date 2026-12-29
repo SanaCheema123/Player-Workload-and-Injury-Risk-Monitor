@@ -1,4 +1,5 @@
 # Player Workload and Injury Risk Monitor
+[screen-capture .webm](https://github.com/user-attachments/assets/05f5cbd3-78f4-4309-8153-44c040c9209d)
 
 Daily logs from a watch, phone or a short form (training minutes, session effort, serves, resting heart rate, sleep and five wellness answers) feed a small time series transformer. It scores how risky the coming week looks, flags overtraining, explains why in plain words and suggests a week of training with rest days and caps on minutes and serves.
 
